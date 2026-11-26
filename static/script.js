@@ -97,10 +97,14 @@ function updateStories() {
 
     scenes.forEach((scene, index) => { scene.hidden = index !== next; });
     story.active = next;
-    scenes[next].querySelector(".minutes-reading").animate?.(
-      [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 360, easing: "ease-out" }
-    );
+    const reading = scenes[next].querySelector(".minutes-reading");
+    const paragraphs = [...reading.querySelectorAll(":scope > p:not([class])")];
+    paragraphs.forEach((paragraph, index) => {
+      paragraph.animate?.(
+        [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 500, delay: index * 160, easing: "ease-out", fill: "backwards" }
+      );
+    });
   }
 }
 
