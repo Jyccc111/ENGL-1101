@@ -96,7 +96,17 @@ function updateStories() {
     if (next === story.active) continue;
 
     scenes.forEach((scene, index) => { scene.hidden = index !== next; });
+    const previous = story.active;
     story.active = next;
+
+    if (previous !== -1) {
+      scenes[next].getAnimations?.().forEach((animation) => animation.cancel());
+      scenes[next].animate?.(
+        [{ opacity: 0.4 }, { opacity: 1 }],
+        { duration: 440, easing: "ease-out" }
+      );
+    }
+
     const reading = scenes[next].querySelector(".minutes-reading");
     const paragraphs = [...reading.querySelectorAll(":scope > p:not([class])")];
     paragraphs.forEach((paragraph, index) => {

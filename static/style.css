@@ -121,7 +121,7 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
 .minutes-scene[hidden] { display: none; }
 @media (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
   .minutes-track.is-sticky { height: 450svh; overflow-anchor: none; }
-  .is-sticky .minutes-stage { position: sticky; top: 0; height: 100svh; }
+  .is-sticky .minutes-stage { position: sticky; top: 0; height: 100svh; background: var(--navy); }
   .is-sticky .minutes-scene { height: 100%; min-height: 0; margin: 0; }
   .is-sticky .minutes-reading { max-height: 100%; overflow-y: auto; }
 }
