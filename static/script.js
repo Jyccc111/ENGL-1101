@@ -79,6 +79,8 @@ function updateStories() {
     if (!stickyStory.matches) {
       if (story.active === -1) continue;
       track.classList.remove("is-sticky");
+      stage.style.removeProperty("background");
+      story.fade?.cancel();
       scenes.forEach((scene) => { scene.hidden = false; });
       story.active = -1;
       continue;
@@ -95,19 +97,25 @@ function updateStories() {
     const next = Math.max(0, Math.min(scenes.length - 1, Math.floor(progress * scenes.length)));
     if (next === story.active) continue;
 
-    scenes.forEach((scene, index) => { scene.hidden = index !== next; });
-    const previous = story.active;
+    const incoming = scenes[next];
+    const outgoing = scenes[story.active];
+    story.fade?.cancel();
+
+    if (outgoing && typeof incoming.animate === "function") {
+      stage.style.background = getComputedStyle(outgoing).background;
+    }
+    scenes.forEach((scene) => { scene.hidden = scene !== incoming; });
     story.active = next;
 
-    if (previous !== -1) {
-      scenes[next].getAnimations?.().forEach((animation) => animation.cancel());
-      scenes[next].animate?.(
-        [{ opacity: 0.4 }, { opacity: 1 }],
-        { duration: 440, easing: "ease-out" }
+    if (outgoing && typeof incoming.animate === "function") {
+      story.fade = incoming.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 560, easing: "ease-in-out" }
       );
+      story.fade.onfinish = () => stage.style.removeProperty("background");
     }
 
-    const reading = scenes[next].querySelector(".minutes-reading");
+    const reading = incoming.querySelector(".minutes-reading");
     const paragraphs = [...reading.querySelectorAll(":scope > p:not([class])")];
     paragraphs.forEach((paragraph, index) => {
       paragraph.animate?.(
