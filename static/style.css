@@ -245,3 +245,6 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
 }
 
 .exhibition-view .progress { background: var(--gold); }
+
+.exhibition-intro { padding-top: 7rem; }
+.exhibition-intro p { max-width: 70ch; margin-inline: auto; }
