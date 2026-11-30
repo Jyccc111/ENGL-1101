@@ -246,5 +246,10 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
 
 .exhibition-view .progress { background: var(--gold); }
 
-.exhibition-intro { padding-top: 7rem; }
+.exhibition-intro {
+  padding: 7rem 1.25rem clamp(3rem, 7vw, 5rem);
+  color: var(--paper);
+  background: linear-gradient(90deg, rgb(11 28 39 / 92%), rgb(11 28 39 / 80%)),
+    var(--navy) url("images/academic-quadrangle.jpg") center / cover no-repeat;
+}
 .exhibition-intro p { max-width: 70ch; margin-inline: auto; }
