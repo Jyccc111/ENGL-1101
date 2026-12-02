@@ -7,6 +7,7 @@ function updateProgress() {
   const fraction = scrollable > 0 ? window.scrollY / scrollable : 0;
   progress.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
   updateStories();
+  updateIntro();
 }
 
 function scheduleProgressUpdate() {
@@ -177,3 +178,21 @@ function showPage(moveFocus) {
 
 window.addEventListener("hashchange", () => showPage(true));
 showPage(false);
+
+const intro = document.querySelector(".exhibition-intro");
+const introStage = intro.querySelector(".intro-stage");
+const introCrawl = intro.querySelector(".intro-crawl");
+
+function updateIntro() {
+  const animate = stickyStory.matches && intro.getClientRects().length > 0;
+  intro.classList.toggle("is-crawling", animate);
+  if (!animate) return;
+
+  const height = introStage.clientHeight;
+  const travel = intro.offsetHeight - height;
+  if (travel <= 0) return;
+  const progress = Math.max(0, Math.min(1, -intro.getBoundingClientRect().top / travel));
+  const start = height * 0.82;
+  const finish = -introCrawl.offsetHeight - height * 0.12;
+  introCrawl.style.setProperty("--crawl-y", `${start + (finish - start) * progress}px`);
+}
