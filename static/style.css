@@ -286,7 +286,7 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
     color: var(--gold);
     font: 500 clamp(1.2rem, 2.7vw, 2rem)/1.55 var(--reading);
     text-shadow: 0 2px 5px #101c24;
-    animation: intro-crawl 85s linear both;
+    animation: intro-crawl 180s linear both;
     mask-image: linear-gradient(transparent, black 14%, black);
   }
   .is-crawling .intro-crawl p { max-width: 54ch; }
@@ -317,3 +317,7 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
 }
 
 .works-cited li + li { margin-top: 1rem; }
+
+.works-cited h2 { text-align: center; }
+.works-cited ul { margin-inline: auto; line-height: 2; }
+.works-cited a { overflow-wrap: anywhere; }
