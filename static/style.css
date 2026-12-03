@@ -292,3 +292,17 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
   }
   .is-crawling .intro-hint { display: inline; }
 }
+
+.works-cited ul {
+  list-style: none;
+  max-width: 75ch;
+  margin: 0;
+  padding: 0;
+}
+
+.works-cited li {
+  padding-inline-start: 1.5rem;
+  text-indent: -1.5rem;
+}
+
+.works-cited li + li { margin-top: 1rem; }
