@@ -7,7 +7,6 @@ function updateProgress() {
   const fraction = scrollable > 0 ? window.scrollY / scrollable : 0;
   progress.style.transform = `scaleX(${Math.max(0, Math.min(1, fraction))})`;
   updateStories();
-  updateIntro();
 }
 
 function scheduleProgressUpdate() {
@@ -176,23 +175,40 @@ function showPage(moveFocus) {
   scheduleProgressUpdate();
 }
 
-window.addEventListener("hashchange", () => showPage(true));
-showPage(false);
-
 const intro = document.querySelector(".exhibition-intro");
-const introStage = intro.querySelector(".intro-stage");
 const introCrawl = intro.querySelector(".intro-crawl");
+const introToggle = intro.querySelector(".intro-toggle");
 
-function updateIntro() {
-  const animate = stickyStory.matches && intro.getClientRects().length > 0;
-  intro.classList.toggle("is-crawling", animate);
-  if (!animate) return;
+function configureIntro() {
+  const hash = window.location.hash;
+  const play = stickyStory.matches && hash === "#collection";
+  if (play === intro.classList.contains("is-crawling")) return;
 
-  const height = introStage.clientHeight;
-  const travel = intro.offsetHeight - height;
-  if (travel <= 0) return;
-  const progress = Math.max(0, Math.min(1, -intro.getBoundingClientRect().top / travel));
-  const start = height * 0.82;
-  const finish = -introCrawl.offsetHeight - height * 0.12;
-  introCrawl.style.setProperty("--crawl-y", `${start + (finish - start) * progress}px`);
+  intro.classList.toggle("is-crawling", play);
+  intro.classList.remove("is-paused");
+  introToggle.hidden = !play;
+  introToggle.textContent = "Pause introduction";
 }
+
+introToggle.addEventListener("click", () => {
+  if (introToggle.textContent === "Replay introduction") {
+    intro.classList.remove("is-crawling");
+    void introCrawl.offsetHeight;
+    configureIntro();
+    return;
+  }
+  const paused = intro.classList.toggle("is-paused");
+  introToggle.textContent = paused ? "Resume introduction" : "Pause introduction";
+});
+
+introCrawl.addEventListener("animationend", () => {
+  introToggle.textContent = "Replay introduction";
+});
+
+stickyStory.addEventListener("change", configureIntro);
+window.addEventListener("hashchange", () => {
+  showPage(true);
+  configureIntro();
+});
+showPage(false);
+configureIntro();

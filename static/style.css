@@ -258,17 +258,24 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
 .intro-controls {
   display: flex;
   justify-content: center;
-  gap: 1.25rem;
+  gap: .5rem 1.25rem;
+  flex-wrap: wrap;
   margin-top: 2rem;
   font-size: .875rem;
 }
-.intro-hint { display: none; }
+.intro-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 @media (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
-  .exhibition-intro.is-crawling { height: 380svh; overflow-anchor: none; }
   .is-crawling .intro-stage {
-    position: sticky;
-    top: 0;
+    position: relative;
     height: 100svh;
     padding: 0;
     overflow: hidden;
@@ -279,7 +286,7 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
     color: var(--gold);
     font: 500 clamp(1.2rem, 2.7vw, 2rem)/1.55 var(--reading);
     text-shadow: 0 2px 5px #101c24;
-    transform: translateY(var(--crawl-y, 82svh)) perspective(850px) rotateX(12deg);
+    animation: intro-crawl 85s linear both;
     mask-image: linear-gradient(transparent, black 14%, black);
   }
   .is-crawling .intro-crawl p { max-width: 54ch; }
@@ -290,7 +297,11 @@ button:focus-visible { outline: 3px solid #986900; outline-offset: 4px; }
     padding: 1.5rem 1rem;
     background: linear-gradient(transparent, rgb(11 28 39 / 96%));
   }
-  .is-crawling .intro-hint { display: inline; }
+  .is-crawling.is-paused .intro-crawl { animation-play-state: paused; }
+  @keyframes intro-crawl {
+    from { transform: perspective(950px) rotateX(30deg) translateY(74svh); }
+    to { transform: perspective(950px) rotateX(30deg) translateY(calc(-100% - 30svh)); }
+  }
 }
 
 .works-cited ul {
